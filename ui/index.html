@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panda Code</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: qrc:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file: qrc:; img-src 'self' file: data:">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="titlebar">
+  <button class="ico" data-act="back" title="Previous chat"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+  <button class="ico" data-act="fwd" title="Next chat"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  <button class="ico" data-act="sidebar" title="Toggle sidebar (Ctrl+B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  <nav>
+    <button class="menu" data-menu="File">File</button>
+    <button class="menu" data-menu="Edit">Edit</button>
+    <button class="menu" data-menu="View">View</button>
+    <button class="menu" data-menu="Help">Help</button>
+  </nav>
+  <div class="grow"></div>
+  <button class="win" data-win="min" title="Minimise"><svg viewBox="0 0 24 24"><path d="M7 15h10"/></svg></button>
+  <button class="win" data-win="max" title="Maximise"><svg viewBox="0 0 24 24"><rect x="7" y="9" width="8" height="8"/><path d="M10 9V7h7v7h-2"/></svg></button>
+  <button class="win close" data-win="close" title="Close"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+</header>
+
+<div id="shell">
+  <aside id="rail">
+    <button class="ico on" data-act="new" title="Home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></button>
+    <button class="ico" data-prefill="/video " title="Make a video"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="13" rx="3"/><path d="m17 11 4-3v9l-4-3M8 3h10"/></svg></button>
+    <button class="ico" data-run="/resume" title="History"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></button>
+    <button class="ico" data-run="/knowledge" title="Knowledge store"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="9" y="4" width="5" height="16" rx="1"/><path d="m16 5 4 15-3 .8-3-12"/></svg></button>
+    <button class="ico" data-run="/discord" title="Discord bot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"/></svg></button>
+    <button class="ico" data-run="/help" title="All commands"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" class="dots"/></svg></button>
+    <hr>
+    <button class="ico" data-prefill="/flaws " title="Review code"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8M18 16V9a3 3 0 0 0-3-3h-4m2-3-3 3 3 3"/></svg></button>
+    <div class="grow"></div>
+    <button id="avatar" data-run="/status" title="Status"><img src="../assets/logo.png" alt=""></button>
+  </aside>
+
+  <aside id="sidebar">
+    <div class="head">
+      <button id="brand" data-menu="Brand"><img src="../assets/logo.png" alt=""><b>Panda Code</b><span>⌄</span></button>
+      <div class="grow"></div>
+      <button class="ico" id="bell" title="Notify me when Panda finishes"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button>
+      <button class="ico" data-act="search" title="Search chats (Ctrl+K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button>
+    </div>
+    <button id="newchat" data-act="new"><svg viewBox="0 0 24 24"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M17 4l3 3-8 8H9v-3z"/></svg>New chat</button>
+    <input id="search" type="search" placeholder="Search chats" hidden>
+    <div id="lists">
+      <h4>Projects</h4>
+      <div id="projects"></div>
+      <h4>Recents</h4>
+      <div id="recents"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <span id="stats"></span>
+      <button class="ico" data-act="new" title="New chat (Ctrl+N)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></button>
+    </div>
+    <div id="chat"><div id="messages"></div></div>
+    <div id="hero">
+      <img src="../assets/logo.png" alt="Panda">
+      <h1>What should we build?</h1>
+    </div>
+    <div id="dock">
+      <div id="status" hidden><img src="../assets/logo.png" alt=""><span></span></div>
+      <div id="prompt" hidden></div>
+      <div id="import" hidden>
+        <img src="../assets/logo.png" alt="">
+        <div><b>Bring your Claude Code work into Panda Code</b><p>Import your chats from Claude Code so you can continue here. They stay on this PC.</p></div>
+        <button id="doimport">Import from Claude Code</button>
+        <button class="ico" id="noimport" title="Dismiss">✕</button>
+      </div>
+      <button id="project"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16"/></svg><span>Choose project</span></button>
+      <div id="composer">
+        <div id="slash" hidden></div>
+        <div id="chips"></div>
+        <textarea id="input" rows="1" placeholder="Do anything" autofocus></textarea>
+        <div class="bar">
+          <button class="ico" id="attach" title="Attach files"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <label class="pick" title="Permission mode"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg>
+            <select id="mode">
+              <option value="default">Ask before changes</option>
+              <option value="acceptEdits">Accept edits</option>
+              <option value="plan">Plan mode</option>
+              <option value="bypass">Bypass permissions</option>
+            </select></label>
+          <span id="tps" title="Speed of the last reply"></span>
+          <div class="grow"></div>
+          <label class="pick"><select id="model" title="Model"></select></label>
+          <label class="pick dim"><select id="effort" title="Effort">
+            <option value="low">Light</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="max">Max</option>
+            <option value="ultracode">Ultracode</option>
+          </select></label>
+          <button id="send" title="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="drop" hidden></div>
+<div id="toast" hidden></div>
+<div id="edges"><i data-e="t"></i><i data-e="b"></i><i data-e="l"></i><i data-e="r"></i><i data-e="tl"></i><i data-e="tr"></i><i data-e="bl"></i><i data-e="br"></i></div>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
